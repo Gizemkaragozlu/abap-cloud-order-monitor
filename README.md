@@ -17,11 +17,16 @@ uyarı üretmek. GUI modification yok, `abap2xlsx` yok, released API/CDS dışı
 - 3 kural tipi: `DELIVERY_OVERDUE`, `PAYMENT_DUE`, `ORDER_BLOCKED`
 - key user için varsayılan kural kataloğu (`RULE_CATALOG`)
 - dedup anahtarı: `object_type#object_key#rule_type#trigger_date`
-- uyarı yaşam döngüsü için veri modeli (`ty_result`: severity, recipient, days_delta, snapshot)
-- yerel unit testler + console smoke test
+- uyarı veri modeli (`ty_result`: severity, recipient, days_delta, snapshot)
+- `ZIF_ORDER_ALERT_STORE` + `ZCL_ORDER_ALERT_STORE_MEMORY` → kalıcılık sözleşmesi ve test store'u
+- `ZCL_ORDER_ALERT_JOB_RUNNER` → değerlendir + dedup et + kaydet orkestrasyonu
+- `ZCL_ORDER_ALERT_JOB` → gerçek application job (`IF_APJ_RT_RUN`, `IF_APJ_DT_DEFAULTS`)
+- `ZC_ORDER_FLOW` → CDS view entity iskeleti (released `I_SalesOrder` üzerinde)
+- 11 unit test + console smoke test
 
-**Sırada:** tenant keşfi (`docs/discovery.md`), ardından CDS consumption view,
-RAP rule/alert entity, application job ve Fiori Elements uygulaması.
+**Sırada:** `ZC_ORDER_FLOW` içindeki TODO'ları ADT'de alan adlarına göre tamamlamak
+(teslimat / fatura / tahsilat association'ları), RAP rule + alert entity'leri,
+DCL yetkilendirme ve Fiori Elements uygulaması.
 
 ## Neden bu kapsam?
 
@@ -85,9 +90,17 @@ Tetiklenen anki değerler `snapshot` alanında saklanır.
 skybox.yaml
 docs/discovery.md          tenant keşif listesi
 src/package.devc.xml
-src/zcl_order_alert_rules.clas.abap        kural motoru
+src/zc_order_flow.ddls.asddls             CDS view entity (O2F akışı)
+src/zc_order_flow.ddls.xml
+src/zcl_order_alert_rules.clas.abap       kural motoru
 src/zcl_order_alert_rules.clas.testclasses.abap
-src/zcl_order_monitor_console.clas.abap    yerel smoke test
+src/zcl_order_alert_job_runner.clas.abap  dedup + kayıt orkestrasyonu
+src/zcl_order_alert_job_runner.clas.testclasses.abap
+src/zcl_order_alert_store_memory.clas.abap
+src/zcl_order_flow_sample.clas.abap       örnek süreç verisi
+src/zcl_order_alert_job.clas.abap         application job (cloud-only)
+src/zcl_order_monitor_console.clas.abap   yerel smoke test
+src/zif_order_alert_store.intf.abap       kalıcılık sözleşmesi
 ```
 
 ## Yerel çalıştırma
@@ -99,16 +112,20 @@ cd C:\Users\Teampro1\abap-cloud-order-monitor
 .\skybox.exe run  -dir .
 ```
 
-`skybox.exe` 35 MB olduğu için `.gitignore` ile repo dışında tutulur. Konsol çıktısı
-3 örnek sipariş için üretilen uyarıları, dedup anahtarlarını ve snapshot'ları gösterir.
+`skybox.exe` 35 MB olduğu için `.gitignore` ile repo dışında tutulur. `ZCL_ORDER_ALERT_JOB`
+released APJ/BAL arayüzlerine bağımlı olduğu için `skybox.yaml` içinde `exclude` edilir;
+kural motoru, runner ve testler yerel olarak çalışır. Konsol çıktısı 3 örnek sipariş
+için üretilen uyarıları, dedup anahtarlarını ve snapshot'ları gösterir.
 
 ## abapGit
 
-Repo kökü `/src/`. Kurulum için abapGit'te şu URL kullanılır (repo açıldığında güncellenir):
+Repo kökü `/src/`. Kurulum için abapGit'te şu URL kullanılır:
 
 ```text
 https://github.com/Gizemkaragozlu/abap-cloud-order-monitor
 ```
+
+Repo: **public**, branch `main`, package `ZABAP_CLOUD_ORDER_MONITOR`.
 
 Paket: `ZABAP_CLOUD_ORDER_MONITOR` (Development).
 

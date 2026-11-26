@@ -2,6 +2,11 @@ name: abap-cloud-order-monitor
 
 source:
   root: ./src
+  # Application job needs released APJ/BAL interfaces that the local runtime
+  # does not ship. All other classes, including the runner, stay testable.
+  exclude:
+    - zcl_order_alert_job.clas.abap
+    - zc_order_flow.ddls.asddls
 
 runtime:
   mode: console
