@@ -1,0 +1,17 @@
+name: abap-cloud-order-monitor
+
+source:
+  root: ./src
+
+runtime:
+  mode: console
+  max_steps: 10000000
+  console:
+    class: zcl_order_monitor_console
+  syst:
+    mandt: 000
+    uname: DEVELOPER
+    langu: E
+    sysid: SKY
+
+dependencies: []
