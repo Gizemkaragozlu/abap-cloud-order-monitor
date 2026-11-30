@@ -125,8 +125,8 @@ Repo kökü `/src/`. Kurulum için abapGit'te şu URL kullanılır:
 https://github.com/Gizemkaragozlu/abap-cloud-order-monitor
 ```
 
-Repo: **private** (şimdilik), branch `main`, package `ZABAP_CLOUD_ORDER_MONITOR`.
-Private olduğu için abapGit tarafında HTTPS kimlik bilgisi / PAT gerekir.
+Repo: **public**, branch `main`, package `ZABAP_CLOUD_ORDER_MONITOR`.
+Public olduğu için abapGit HTTPS tarafında kullanıcı/şifre veya PAT gerekmez.
 
 Paket: `ZABAP_CLOUD_ORDER_MONITOR` (Development).
 
