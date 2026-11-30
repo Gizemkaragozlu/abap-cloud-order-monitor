@@ -11,14 +11,14 @@ define view entity ZC_ORDER_FLOW
           so.TotalNetAmount        as Amount,
           so.TransactionCurrency   as Currency,
           so.OverallDeliveryStatus as DeliveryStatus,
-          so.OverallBillingStatus  as BillingStatus,
+          so.OverallOrdReltdBillgStatus as BillingStatus,
 
           case when so.OverallDeliveryStatus = 'C' then 1
                when so.OverallDeliveryStatus = 'A' then 2
                else 3 end           as DeliveryCriticality,
 
-          case when so.OverallBillingStatus = 'C' then 1
-               when so.OverallBillingStatus = 'A' then 2
+          case when so.OverallOrdReltdBillgStatus = 'C' then 1
+               when so.OverallOrdReltdBillgStatus = 'A' then 2
                else 3 end           as BillingCriticality
 }
 // TODO Faz 1b (after ADT field verification):
