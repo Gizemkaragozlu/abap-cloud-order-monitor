@@ -21,12 +21,12 @@ uyarı üretmek. GUI modification yok, `abap2xlsx` yok, released API/CDS dışı
 - `ZIF_ORDER_ALERT_STORE` + `ZCL_ORDER_ALERT_STORE_MEMORY` → kalıcılık sözleşmesi ve test store'u
 - `ZCL_ORDER_ALERT_JOB_RUNNER` → değerlendir + dedup et + kaydet orkestrasyonu
 - `ZCL_ORDER_ALERT_JOB` → gerçek application job (`IF_APJ_RT_RUN`, `IF_APJ_DT_DEFAULTS`)
-- `ZC_ORDER_FLOW` → CDS view entity iskeleti (released `I_SalesOrder` üzerinde)
+- `ZC_ORDER_FLOW` → CDS view entity (released `I_SalesOrder`, `#MANDATORY` + DCL)
 - 11 unit test + console smoke test
 
 **Sırada:** `ZC_ORDER_FLOW` içindeki TODO'ları ADT'de alan adlarına göre tamamlamak
 (teslimat / fatura / tahsilat association'ları), RAP rule + alert entity'leri,
-DCL yetkilendirme ve Fiori Elements uygulaması.
+DCL'yi `SalesOrganization` PFCG kısıtıyla güçlendirmek ve Fiori Elements uygulaması.
 
 ## Neden bu kapsam?
 
@@ -92,6 +92,8 @@ docs/discovery.md          tenant keşif listesi
 src/package.devc.xml
 src/zc_order_flow.ddls.asddls             CDS view entity (O2F akışı)
 src/zc_order_flow.ddls.xml
+src/zc_order_flow.dcls.asdcls             DCL role (#MANDATORY için tam erişim)
+src/zc_order_flow.dcls.xml
 src/zcl_order_alert_rules.clas.abap       kural motoru
 src/zcl_order_alert_rules.clas.testclasses.abap
 src/zcl_order_alert_job_runner.clas.abap  dedup + kayıt orkestrasyonu

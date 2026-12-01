@@ -1,0 +1,8 @@
+﻿@EndUserText.label: 'Access control for ZC_ORDER_FLOW'
+@MappingRole: true
+define role ZC_ORDER_FLOW {
+  grant
+    select
+      on
+        ZC_ORDER_FLOW;
+}

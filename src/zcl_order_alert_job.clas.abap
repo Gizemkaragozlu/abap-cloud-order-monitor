@@ -48,8 +48,13 @@ CLASS zcl_order_alert_job IMPLEMENTATION.
         object    = 'ZORDER_MONITOR'
         subobject = 'ALERT_JOB' ) ).
 
-    log->add_free_text( to_text( result ) ).
-    cl_bali_log_db=>get_instance( )->save_log( log = log ).
+    log->add_item( cl_bali_free_text_setter=>create(
+      severity = if_bali_constants=>c_severity_status
+      text     = to_text( result ) ) ).
+
+    cl_bali_log_db=>get_instance( )->save_log(
+      log                        = log
+      assign_to_current_appl_job = abap_true ).
   ENDMETHOD.
 
 

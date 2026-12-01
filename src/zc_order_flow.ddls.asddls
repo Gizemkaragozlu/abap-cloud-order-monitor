@@ -1,6 +1,12 @@
-﻿@EndUserText.label: 'Order flow for alert monitoring'
-@AccessControl.authorizationCheck: #NOT_REQUIRED
-@UI: { headerInfo: { typeName: 'Order Flow', typeNamePlural: 'Order Flows' } }
+﻿@AccessControl.authorizationCheck: #MANDATORY
+
+@EndUserText.label: 'Order flow for alert monitoring'
+
+@Metadata.allowExtensions: true
+@Metadata.ignorePropagatedAnnotations: true
+
+@ObjectModel.usageType: { dataClass: #MIXED, serviceQuality: #X, sizeCategory: #S }
+
 define view entity ZC_ORDER_FLOW
   as select from I_SalesOrder as so
 
@@ -25,6 +31,7 @@ define view entity ZC_ORDER_FLOW
           so.CreationDate               as OrderDate,
           so.RequestedDeliveryDate      as DeliveryDueDate,
           so.BillingDocumentDate        as BillingDate,
+          @Semantics.amount.currencyCode: 'Currency'
           so.TotalNetAmount             as Amount,
           so.TransactionCurrency        as Currency,
           so.OverallDeliveryStatus      as DeliveryStatus,

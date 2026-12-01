@@ -163,6 +163,7 @@ CLASS zcl_order_alert_rules IMPLEMENTATION.
     DATA(check_date) = effective_date( today ).
     DATA limit TYPE d.
     DATA days_delta TYPE i.
+    DATA overdue_days TYPE i.
     DATA message TYPE string.
 
     LOOP AT rules INTO DATA(rule).
@@ -212,7 +213,8 @@ CLASS zcl_order_alert_rules IMPLEMENTATION.
 
           days_delta = process-payment_due_date - check_date.
           IF days_delta < 0.
-            message = |Invoice { process-billing_doc } is { -days_delta } day(s) overdue.|.
+            overdue_days = 0 - days_delta.
+            message = |Invoice { process-billing_doc } is { overdue_days } day(s) overdue.|.
           ELSE.
             message = |Invoice { process-billing_doc } is due in { days_delta } day(s).|.
           ENDIF.
