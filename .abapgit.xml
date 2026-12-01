@@ -1,15 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<abapGit version="v1.0.0" serializer="LCL_OBJECT_DOCU" serializer_version="v1.0.0">
-  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
-    <asx:values>
-      <DOTITLE>
-        <MASTER_LANGUAGE>E</MASTER_LANGUAGE>
-        <STARTING_FOLDER>/src/</STARTING_FOLDER>
-        <CREATE_FOLDER_LAYOUT>X</CREATE_FOLDER_LAYOUT>
-        <IGNORE_WARNINGS>
-          <!-- Put object types here if abapGit should not warn about them -->
-        </IGNORE_WARNINGS>
-      </DOTITLE>
-    </asx:values>
-  </asx:abap>
-</abapGit>
+<asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+ <asx:values>
+  <DATA>
+   <MASTER_LANGUAGE>E</MASTER_LANGUAGE>
+   <STARTING_FOLDER>/src/</STARTING_FOLDER>
+   <FOLDER_LOGIC>PREFIX</FOLDER_LOGIC>
+  </DATA>
+ </asx:values>
+</asx:abap>
