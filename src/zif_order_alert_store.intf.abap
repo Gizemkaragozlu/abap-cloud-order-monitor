@@ -1,18 +1,10 @@
 INTERFACE zif_order_alert_store PUBLIC.
 
+  "! Alert type is owned by ZCL_ORDER_ALERT_RULES so the class has no
+  "! dependency on this interface during activation.
   TYPES:
-    BEGIN OF ty_result,
-      rule_type      TYPE string,
-      object_type    TYPE string,
-      object_key     TYPE string,
-      severity       TYPE string,
-      recipient_role TYPE string,
-      trigger_date   TYPE d,
-      days_delta     TYPE i,
-      message        TYPE string,
-      snapshot       TYPE string,
-    END OF ty_result,
-    ty_results TYPE STANDARD TABLE OF ty_result WITH EMPTY KEY,
+    ty_result  TYPE zcl_order_alert_rules=>ty_result,
+    ty_results TYPE zcl_order_alert_rules=>ty_results,
     results    TYPE ty_results.
 
   METHODS save_new_alerts

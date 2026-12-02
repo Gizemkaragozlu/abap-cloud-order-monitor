@@ -50,8 +50,18 @@ CLASS zcl_order_alert_rules DEFINITION
       END OF ty_process,
       ty_processes TYPE STANDARD TABLE OF ty_process WITH EMPTY KEY,
 
-      ty_result  TYPE zif_order_alert_store=>ty_result,
-      ty_results TYPE zif_order_alert_store=>ty_results.
+      BEGIN OF ty_result,
+        rule_type      TYPE string,
+        object_type    TYPE string,
+        object_key     TYPE string,
+        severity       TYPE string,
+        recipient_role TYPE string,
+        trigger_date   TYPE d,
+        days_delta     TYPE i,
+        message        TYPE string,
+        snapshot       TYPE string,
+      END OF ty_result,
+      ty_results TYPE STANDARD TABLE OF ty_result WITH EMPTY KEY.
 
     CLASS-METHODS rule_catalog
       RETURNING

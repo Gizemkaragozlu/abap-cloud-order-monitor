@@ -11,7 +11,7 @@ and Developer). ADT tarafında da View Browser ile teyit etmek iyi olur.
 | İhtiyaç | Nesne | Released? | Kullanım |
 |---|---|---|---|
 | Satış siparişi başlık | `I_SalesOrder` | Evet | `ZC_ORDER_FLOW` ana kaynağı |
-| Satış siparişi kalem | `I_SalesOrderItem` | Evet | `_Item` association |
+| Satış siparişi kalem | `I_SalesOrderItem` | Evet | Kaldırıldı; `_Item` association artık expose edilmiyor |
 | Doc flow | `I_SalesOrderSubsqntProcFlow` | Evet | `_SubsequentProcFlowDoc`; alanlar: `SalesOrder`, `DocRelationshipUUID`, `SubsequentDocument`, `SubsequentDocumentCategory`, `ProcessFlowLevel` |
 | Teslimat başlık | `I_DeliveryDocument` | Evet | item association üzerinden dolaylı; `DeliveryDate`, `ActualGoodsMovementDate`, `OverallGoodsMovementStatus` |
 | Teslimat kalem | `I_DeliveryDocumentItem` | Evet | `_DeliveryItem`; `ReferenceSDDocument` = satış siparişi |

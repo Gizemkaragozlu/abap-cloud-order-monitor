@@ -1,7 +1,5 @@
 ﻿@AccessControl.authorizationCheck: #MANDATORY
-
 @EndUserText.label: 'Order flow for alert monitoring'
-
 @Metadata.allowExtensions: true
 @Metadata.ignorePropagatedAnnotations: true
 
@@ -9,9 +7,6 @@
 
 define view entity ZC_ORDER_FLOW
   as select from I_SalesOrder as so
-
-  association [0..*] to I_SalesOrderItem as _Item
-    on $projection.SalesOrder = _Item.SalesOrder
 
   association [0..*] to I_SalesOrderSubsqntProcFlow as _SubsequentProcFlowDoc
     on $projection.SalesOrder = _SubsequentProcFlowDoc.SalesOrder
@@ -65,7 +60,6 @@ define view entity ZC_ORDER_FLOW
                when so.OverallOrdReltdBillgStatus = 'A' then 2
                else 3 end                as BillingCriticality,
 
-          _Item,
           _SubsequentProcFlowDoc,
           _DeliveryItem,
           _BillingItem,
@@ -76,4 +70,7 @@ define view entity ZC_ORDER_FLOW
 //     erişiliyor. Header grain korunuyor; join yok, satır çoğalması yok.
 //   - PAYMENT_DUE hesabı (DueCalculationBaseDate + NetPaymentDays) bir sonraki adımda
 //     ZC_ORDER_ALERT_SOURCE içinde yapılacak.
-//   - DCL gelene kadar #NOT_REQUIRED; DCL adımında SalesOrganization kısıtı eklenecek.
+//   - I_SalesOrderItem association'ı (_Item) kaldırıldı; item detayı bu view'den
+//     expose edilmiyor. Header grain korunuyor.
+//   - @AccessControl.authorizationCheck: #MANDATORY; DCL mevcut. SalesOrganization
+//     PFCG kısıtı bir sonraki adımda eklenecek.
