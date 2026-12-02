@@ -1,4 +1,4 @@
-﻿@AccessControl.authorizationCheck: #MANDATORY
+@AccessControl.authorizationCheck: #MANDATORY
 @EndUserText.label: 'Order flow for alert monitoring'
 @Metadata.allowExtensions: true
 @Metadata.ignorePropagatedAnnotations: true
